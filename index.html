@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>macOS Notes — Stack Undo/Redo Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="light-mode">
+  <!-- macOS Top Menu Bar -->
+  <div class="macos-menubar">
+    <div class="menu-left">
+      <span class="apple-logo"></span>
+      <span class="app-name">Notes</span>
+      <span class="menu-item">File</span>
+      <span class="menu-item">Edit</span>
+      <span class="menu-item">View</span>
+    </div>
+    <div class="menu-right">
+      <button id="themeToggle" class="menubar-btn" title="Toggle Dark/Light Mode">◐ Theme</button>
+      <span id="clock">Tue 7:25 PM</span>
+    </div>
+  </div>
+
+  <!-- Main macOS Desktop Workspace -->
+  <main class="desktop">
+    <div class="macos-window">
+      <!-- Window Title Bar & Toolbar -->
+      <header class="window-header">
+        <div class="traffic-lights">
+          <span class="light close" title="Clear Editor" id="trafficClear"></span>
+          <span class="light minimize"></span>
+          <span class="light maximize"></span>
+        </div>
+
+        <div class="window-title">
+          <span class="doc-icon">📝</span>
+          <span>Untitled Note.txt</span>
+          <span class="badge" id="saveStatus">Saved</span>
+        </div>
+
+        <div class="window-actions">
+          <button id="undoBtn" class="mac-btn" disabled title="Undo (Cmd/Ctrl + Z)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/>
+            </svg>
+            Undo
+          </button>
+          <button id="redoBtn" class="mac-btn" disabled title="Redo (Cmd/Ctrl + Y)">
+            Redo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M15 14l5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5v0A5.5 5.5 0 0 0 9.5 20H13"/>
+            </svg>
+          </button>
+          <button id="snapshotBtn" class="mac-btn primary" title="Force Push Current State">
+            + Push State
+          </button>
+        </div>
+      </header>
+
+      <!-- Split View: Left = Editor, Right = Stack Inspector -->
+      <div class="window-body">
+        <!-- Left Pane: Text Editor -->
+        <section class="editor-pane">
+          <div class="editor-meta">
+            <span id="dateStamp">December 1, 2026 at 7:25 PM</span>
+            <span id="wordCount">0 words · 0 chars</span>
+          </div>
+          <textarea
+            id="editor"
+            placeholder="Start typing a note... States push to the Undo Stack on spaces, punctuation, or short pauses."
+            spellcheck="false"
+          ></textarea>
+          <div class="editor-footer">
+            <span>Shortcuts: <kbd>⌘/Ctrl + Z</kbd> Undo · <kbd>⌘/Ctrl + Y</kbd> Redo</span>
+            <button id="clearAllBtn" class="text-danger">Reset Workspace</button>
+          </div>
+        </section>
+
+        <!-- Right Pane: macOS Inspector Sidebar -->
+        <aside class="inspector-pane">
+          <div class="inspector-header">
+            <span>STACK MEMORY INSPECTOR</span>
+            <span class="lifo-tag">LIFO</span>
+          </div>
+
+          <!-- Dual Stack Visualizers -->
+          <div class="stacks-grid">
+            <!-- Undo Stack -->
+            <div class="stack-panel">
+              <div class="stack-panel-title">
+                <span>Undo Stack</span>
+                <span class="pill blue" id="undoCount">0</span>
+              </div>
+              <div class="stack-container" id="undoStackList">
+                <div class="empty-state">Stack Empty</div>
+              </div>
+            </div>
+
+            <!-- Redo Stack -->
+            <div class="stack-panel">
+              <div class="stack-panel-title">
+                <span>Redo Stack</span>
+                <span class="pill purple" id="redoCount">0</span>
+              </div>
+              <div class="stack-container" id="redoStackList">
+                <div class="empty-state">Stack Empty</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Stack Operation Console -->
+          <div class="console-panel">
+            <div class="console-header">
+              <span>STACK OPERATION LOG</span>
+              <button id="clearLogBtn" class="mini-link">Clear</button>
+            </div>
+            <ul id="opLog" class="op-log">
+              <li class="log-info">Initialized empty Undo & Redo stacks.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
